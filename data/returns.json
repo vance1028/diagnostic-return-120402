@@ -193,5 +193,57 @@
       "lease": "L93",
       "profile": "depot-east"
     }
-  ]
+  ],
+  "boardBackup": [
+    {
+      "board": "M5",
+      "body": "RB88",
+      "generation": 8,
+      "recoveries": [
+        {
+          "item": "profile",
+          "class": "customer",
+          "lease": "L72",
+          "value": "shop-c"
+        },
+        {
+          "item": "calibration",
+          "class": "factory",
+          "value": "factory-cal-a"
+        },
+        {
+          "item": "hours",
+          "class": "aggregate",
+          "value": 142
+        }
+      ]
+    },
+    {
+      "board": "M5",
+      "body": "RB88",
+      "generation": 6,
+      "recoveries": [
+        {
+          "item": "usb-queue",
+          "class": "customer",
+          "lease": "L72",
+          "value": "L72-sample-2"
+        },
+        {
+          "item": "calibration",
+          "class": "factory",
+          "value": "factory-cal-a"
+        }
+      ]
+    }
+  ],
+  "cryptoFixture": {
+    "media": "S9",
+    "partition": "samples",
+    "keySlot": "K1",
+    "key": "mx2zHkCK4Jh8zILGgHEKn0fAT7U7Gt+RGD7aoS50eME=",
+    "nonce": "Zml4dHVyZS1ub24x",
+    "ciphertext": "+szrLCoNda4MRy9imOt9dlYbfUU=",
+    "tag": "DlQ9EEjxNXcs0imtZmqB8Q=="
+  }
 }
