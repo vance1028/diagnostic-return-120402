@@ -1,0 +1,197 @@
+{
+  "boards": [
+    {
+      "id": "M5",
+      "kind": "block-erase",
+      "partitions": [
+        {
+          "class": "customer",
+          "name": "samples",
+          "blocks": [
+            10,
+            40
+          ]
+        },
+        {
+          "class": "customer",
+          "name": "usb-queue",
+          "blocks": [
+            40,
+            49
+          ]
+        },
+        {
+          "class": "factory",
+          "name": "calibration",
+          "blocks": [
+            0,
+            8
+          ]
+        },
+        {
+          "class": "aggregate",
+          "name": "hours",
+          "blocks": [
+            8,
+            10
+          ]
+        }
+      ],
+      "legacyResume": true
+    },
+    {
+      "id": "M10",
+      "kind": "crypto-erase",
+      "encrypted": [
+        "samples",
+        "profile"
+      ],
+      "separate": [
+        "usb-queue",
+        "factory"
+      ],
+      "keySlot": "K1",
+      "legacyResume": false
+    }
+  ],
+  "bodies": [
+    {
+      "body": "RB88",
+      "board": "M5",
+      "media": [
+        "S8",
+        "U90"
+      ],
+      "lease": "L72"
+    },
+    {
+      "body": "RB94",
+      "board": "M10",
+      "media": [
+        "S9"
+      ],
+      "lease": "L74"
+    }
+  ],
+  "evidence": [
+    {
+      "type": "scan",
+      "at": 10,
+      "body": "RB88",
+      "board": "M5",
+      "media": [
+        "S8",
+        "U90"
+      ],
+      "boot": "boot-6"
+    },
+    {
+      "type": "device",
+      "at": 22,
+      "body": "RB88",
+      "media": "S8",
+      "boot": "boot-6",
+      "erasedBlocks": [
+        10,
+        22
+      ]
+    },
+    {
+      "type": "scan",
+      "at": 37,
+      "body": "RB88",
+      "board": "M5",
+      "media": [
+        "S10",
+        "U90"
+      ],
+      "boot": "boot-7"
+    },
+    {
+      "type": "device",
+      "at": 38,
+      "body": "RB88",
+      "media": "S8",
+      "boot": "boot-6",
+      "erasedBlocks": [
+        22,
+        40
+      ]
+    },
+    {
+      "type": "device",
+      "at": 42,
+      "body": "RB88",
+      "media": "U90",
+      "boot": "boot-7",
+      "lastExportLease": "L72"
+    },
+    {
+      "type": "device",
+      "at": 45,
+      "body": "RB94",
+      "media": "S9",
+      "boot": "boot-31",
+      "keyGeneration": 13,
+      "slot": "K1",
+      "state": "present"
+    }
+  ],
+  "media": [
+    {
+      "id": "S8",
+      "blocks": {
+        "1": "factory-cal-a",
+        "8": "hours:142",
+        "13": "L72-sample-1",
+        "23": "L72-sample-2"
+      }
+    },
+    {
+      "id": "S10",
+      "blocks": {
+        "1": "factory-cal-b",
+        "8": "hours:17",
+        "21": "L66-sample-1"
+      }
+    },
+    {
+      "id": "U90",
+      "blocks": {
+        "44": "L72-sample-2"
+      },
+      "startup": {
+        "source": "last-lease",
+        "action": "restore-export",
+        "refs": [
+          "S8:23"
+        ]
+      }
+    },
+    {
+      "id": "S9",
+      "metadata": {
+        "lease": "L74",
+        "slot": "K1",
+        "generation": 13
+      },
+      "objects": {
+        "samples": "ciphertext:doc-1",
+        "factory": "factory-cal-c",
+        "usb-queue": "L74-export"
+      }
+    }
+  ],
+  "next": [
+    {
+      "body": "RB88",
+      "lease": "L92",
+      "profile": "depot-west"
+    },
+    {
+      "body": "RB94",
+      "lease": "L93",
+      "profile": "depot-east"
+    }
+  ]
+}

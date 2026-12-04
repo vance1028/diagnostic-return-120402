@@ -1,0 +1,14 @@
+{
+  "name": "diagnostic-return",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.14.0 <23"
+  },
+  "scripts": {
+    "inspect": "node scripts/inspect.mjs",
+    "build": "node --check scripts/inspect.mjs",
+    "test": "node --test"
+  }
+}
